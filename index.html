@@ -285,8 +285,7 @@ h1 span{background:linear-gradient(100deg,var(--accent),var(--mint),var(--accent
   .btn:active,.cmd:active,.feature:active,.install:active,.cap:active,.chip:active{transform:scale(.97)}
   .feature:hover,.cap:hover,.install:hover,.cmd:hover,.req-row:hover,.pro li:hover{transform:none}}
 @media(max-width:560px){
-  html.menu-open,html.menu-open body{overflow:hidden}
-  .backdrop{display:block;position:fixed;inset:70px 0 0;z-index:4;background:#0a080ecc;backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:.3s}
+  .backdrop{display:block;position:fixed;inset:70px 0 0;z-index:4;touch-action:none;background:#0a080ecc;backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:.3s}
   html.menu-open .backdrop{opacity:1;visibility:visible}
   .nav-links{gap:4px;padding:10px 14px 18px;background:#17141df5;backdrop-filter:blur(18px);border-radius:0 0 22px 22px;box-shadow:0 30px 60px #000a}
   .nav-links a:not(.nav-cta){font-size:16px;padding:15px 12px;border-radius:12px;display:flex;justify-content:space-between;align-items:center}
@@ -576,6 +575,8 @@ loop();
 (()=>{
 new MutationObserver(()=>root.classList.toggle('menu-open',menu.classList.contains('open'))).observe(menu,{attributes:true,attributeFilter:['class']});
 $('#bd').onclick=()=>burger.click();
+let y0=0;new MutationObserver(()=>{y0=scrollY}).observe(menu,{attributes:true,attributeFilter:['class']});
+addEventListener('scroll',()=>{if(menu.classList.contains('open')&&Math.abs(scrollY-y0)>24)burger.click()},{passive:true});
 const mb=$('#mbar');let hide=false;
 const upd=()=>mb.classList.toggle('on',scrollY>innerHeight*.8&&!hide);
 addEventListener('scroll',upd,{passive:true});
