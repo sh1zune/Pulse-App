@@ -278,11 +278,69 @@ h1 span{background:linear-gradient(100deg,var(--accent),var(--mint),var(--accent
 .logo .lb{animation-delay:.12s}
 @keyframes ecg{0%{stroke-dashoffset:1}28%,86%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
 @media(prefers-reduced-motion:reduce){.logo path{animation:none}}
+
+/* ===== mobile ===== */
+.backdrop,.mbar{display:none}
+@media(hover:none){.cursor-glow{display:none}
+  .btn:active,.cmd:active,.feature:active,.install:active,.cap:active,.chip:active{transform:scale(.97)}
+  .feature:hover,.cap:hover,.install:hover,.cmd:hover,.req-row:hover,.pro li:hover{transform:none}}
+@media(max-width:560px){
+  html.menu-open,html.menu-open body{overflow:hidden}
+  .backdrop{display:block;position:fixed;inset:70px 0 0;z-index:4;background:#0a080ecc;backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:.3s}
+  html.menu-open .backdrop{opacity:1;visibility:visible}
+  .nav-links{gap:4px;padding:10px 14px 18px;background:#17141df5;backdrop-filter:blur(18px);border-radius:0 0 22px 22px;box-shadow:0 30px 60px #000a}
+  .nav-links a:not(.nav-cta){font-size:16px;padding:15px 12px;border-radius:12px;display:flex;justify-content:space-between;align-items:center}
+  .nav-links a:not(.nav-cta):after{display:none}
+  .nav-links a:not(.nav-cta):before{content:"›";order:2;color:var(--dim);font-size:20px}
+  .nav-links a:not(.nav-cta):active,.nav-links a.on{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--text)}
+  .nav-links a{opacity:0;translate:0 -6px;transition:.3s}
+  .nav-links.open a{opacity:1;translate:0 0}
+  .nav-links.open a:nth-child(2){transition-delay:.04s}.nav-links.open a:nth-child(3){transition-delay:.08s}.nav-links.open a:nth-child(4){transition-delay:.12s}.nav-links.open a:nth-child(5){transition-delay:.16s}.nav-links.open a:nth-child(6){transition-delay:.2s}
+  .nav-cta{margin-top:8px;padding:15px;font-size:15px;border-radius:14px}
+  .burger{width:44px;height:44px}
+  h1{font-size:clamp(40px,12.5vw,52px);margin:18px 0}
+  .hero{gap:30px;padding:34px 0 30px}
+  .hero-actions .btn{flex:1 1 100%;padding:16px;font-size:14px}
+  .badges{gap:6px}
+  .section{padding:44px 0}
+  .section-head{margin-bottom:22px}
+  h2{font-size:clamp(26px,8vw,32px)}
+  .mock-shell{padding:9px;border-radius:20px}
+  .mock{grid-template-columns:1fr;min-height:0}
+  .sidebar{display:flex;gap:6px;overflow-x:auto;padding:10px;border-right:0;border-bottom:1px solid #ffffff0d;scrollbar-width:none;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .sidebar::-webkit-scrollbar{display:none}
+  .side-brand,.side-group{display:none}
+  .sidebar button.side-item{width:auto;flex:none;white-space:nowrap;margin:0;padding:9px 12px;font-size:11px;border-radius:99px;background:#ffffff08}
+  .side-item.active:before{display:none}
+  .sidebar button.side-item.active{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+  .side-item b{width:auto}
+  .main-ui{padding:14px 12px 16px}
+  .stat strong{font-size:17px}
+  .mock-top span:nth-child(2){display:none}
+  .strip{grid-template-columns:repeat(2,1fr)}.strip div{padding:18px 10px}.strip b{font-size:28px}
+  .feature{min-height:0;padding:18px}
+  .cmd{padding:13px 14px}
+  .pro{padding:24px 18px;border-radius:22px;gap:22px}
+  .pro .btn{width:100%}
+  .req-row{padding:13px 15px}
+  .install-grid{gap:10px}
+  .cta{margin:22px 0 40px;border-radius:22px}.cta .btn{width:100%;padding:16px}
+  .download{margin:22px 0 40px;padding:20px}
+  .contacts{justify-content:flex-start}
+  .footer{flex-direction:column;gap:14px}
+  footer{padding-bottom:96px}
+  .totop{display:none}
+  .orb{filter:blur(60px);opacity:.2}.orb.a{width:260px;height:260px}.orb.b{width:240px;height:240px}
+  .mbar{display:block;position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:6;translate:0 140%;transition:translate .4s cubic-bezier(.2,.8,.2,1)}
+  .mbar.on{translate:0 -58px}
+  .mbar .btn{width:100%;padding:15px;font-size:14px;box-shadow:0 14px 40px #000a,0 0 0 1px #ffffff22 inset}
+}
 </style>
 </head>
 <body>
 <div class="orb a"></div><div class="orb b"></div><div class="cursor-glow"></div>
 <canvas id="fx"></canvas>
+<div class="backdrop" id="bd"></div>
 <div class="progress"></div>
 <header><div class="wrap nav">
   <a class="brand" href="#"><div class="brand-mark"><svg class="logo " viewBox="-8 -2 116 114" aria-hidden="true"><path class="lb" pathLength="1" d="M0 72H24L38 24L56 104L70 48L80 72H100"/><path class="lf" pathLength="1" d="M0 56H24L38 8L56 88L70 32L80 56H100"/></svg></div><div>PULSE<small>ADMIN WORKSPACE</small></div></a>
@@ -403,6 +461,7 @@ h1 span{background:linear-gradient(100deg,var(--accent),var(--mint),var(--accent
   </div>
 </section>
 </main>
+<div class="mbar" id="mbar"><a class="btn btn-primary" href="https://raw.githubusercontent.com/sh1zune/Pulse-admin/main/Pulse-Admin.luac">↓ Скачать Pulse-Admin</a></div>
 <button class="totop" id="top" aria-label="Наверх">↑</button>
 <footer><div class="wrap footer"><span>© 2026 Pulse Admin. Неофициальный инструмент для Flin RolePlay.</span><div class="contacts"><span>Связь с автором:</span><a class="tg" href="https://t.me/fcsnik" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.6c-.2 1-.9 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.6 13.5 2 12.1c-1-.3-1-1 .2-1.5L20.2 3.6c.8-.3 1.6.2 1.7.7z"/></svg>Telegram · @fcsnik</a></div></div></footer>
 <script>
@@ -511,6 +570,16 @@ function loop(){if(!vis)return;cx.clearRect(0,0,W,H);const c=getComputedStyle(ro
   cx.globalAlpha=.08;cx.strokeStyle=c;for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const dx=P[i].x-P[j].x,dy=P[i].y-P[j].y;if(dx*dx+dy*dy<9000){cx.beginPath();cx.moveTo(P[i].x,P[i].y);cx.lineTo(P[j].x,P[j].y);cx.stroke()}}
   requestAnimationFrame(loop)}
 loop();
+})();
+
+/* ===== mobile JS ===== */
+(()=>{
+new MutationObserver(()=>root.classList.toggle('menu-open',menu.classList.contains('open'))).observe(menu,{attributes:true,attributeFilter:['class']});
+$('#bd').onclick=()=>burger.click();
+const mb=$('#mbar');let hide=false;
+const upd=()=>mb.classList.toggle('on',scrollY>innerHeight*.8&&!hide);
+addEventListener('scroll',upd,{passive:true});
+new IntersectionObserver(es=>{hide=es.some(e=>e.isIntersecting);upd()}).observe($('.cta'));
 })();
 </script>
 </body>
